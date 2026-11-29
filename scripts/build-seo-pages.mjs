@@ -395,7 +395,7 @@ ${jsonLd(page)}
 
 <!-- NAV -->
 <nav class="nav">
-  <a href="/"><img src="/assets/logo.png" alt="Daniels' Legacy Planning" class="nav-logo" /></a>
+  <a class="nav-brand" href="/" aria-label="Daniels' Legacy Planning home"><img src="/assets/logo-mark.png" alt="" class="nav-logo" /><span class="nav-wordmark"><span class="nav-name">Daniels&rsquo;</span><span class="nav-tag">Legacy Planning</span></span></a>
   <a class="nav-phone" href="tel:${PHONE.tel}">${PHONE.display}</a>
   <button type="button" class="nav-cta" ${quiz(page.cta)}>Free Quote</button>
 </nav>
@@ -479,6 +479,7 @@ ${page.faqs.map(([q, a]) => `      <details class="faq-item">
   <div class="site-credit">Site by <a href="https://goelev8.ai" target="_blank" rel="noopener">GoElev8.ai</a></div>
 </footer>
 
+<script src="/assets/holiday.js"></script>
 <script src="/assets/quiz.js"></script>
 </body>
 </html>
