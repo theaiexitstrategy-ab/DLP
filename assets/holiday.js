@@ -1,6 +1,6 @@
 /* © 2026 GoElev8.ai | Aaron Bryant. All rights reserved. Unauthorized use prohibited. */
 /*
- * Seasonal Christmas theme. Turns itself on between START and END (visitor's
+ * Seasonal holiday theme. Turns itself on between START and END (visitor's
  * local time) and does nothing outside that window, so it can stay deployed
  * after the holidays. To run it again next year, move the two dates.
  *
@@ -71,7 +71,7 @@
       '<path fill="#256b3e" d="M16 12c3-1 5-5 11-4-2 1-1 3-3 3 2 1 2 3 4 3-5 2-8 0-12-2z"/>' +
       '<circle cx="13" cy="13.5" r="2.4" fill="#c0272d"/><circle cx="17.2" cy="13.8" r="2.4" fill="#d8343a"/>' +
       '<circle cx="15" cy="10.2" r="2.4" fill="#b01f26"/>' +
-      '</svg><span>Merry Christmas</span>';
+      '</svg><span>Happy Holidays</span>';
     left.insertBefore(greet, left.firstChild);
   }
 })();
