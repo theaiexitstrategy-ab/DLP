@@ -1,5 +1,15 @@
 User-agent: *
 Allow: /
+
+# Lead-capture thank-you page
+Disallow: /thanks
 Disallow: /thanks.html
+
+# Internal source, tooling and docs (not site pages)
+Disallow: /api/
+Disallow: /src/
+Disallow: /scripts/
+Disallow: /supabase/
+Disallow: /docs/
 
 Sitemap: https://www.danielslegacyplanning.com/sitemap.xml
