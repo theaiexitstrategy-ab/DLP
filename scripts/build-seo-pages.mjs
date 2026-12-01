@@ -16,11 +16,12 @@
 // Medicare pages need the TPMO disclaimer, annuity pages the annuity disclosure.
 
 import { writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://www.danielslegacyplanning.com';
+export const SITE = 'https://www.danielslegacyplanning.com';
 const PHONE = { display: '(314) 363-4892', tel: '+13143634892', schema: '+1-314-363-4892' };
 
 export const AGENCY_SCHEMA = {
@@ -486,16 +487,7 @@ ${page.faqs.map(([q, a]) => `      <details class="faq-item">
 `;
 }
 
-// ── sitemap ──────────────────────────────────────────────────────────────
-export const STATIC_PATHS = ['/', '/lawton', '/stl'];
-export function renderSitemap(today) {
-  const paths = [...STATIC_PATHS, ...PAGES.map(p => p.path)];
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map(p => `  <url><loc>${SITE}${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
-</urlset>
-`;
-}
+// sitemap.xml is written by scripts/build-sitemap.mjs (run below).
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const page of PAGES) {
@@ -505,6 +497,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     writeFileSync(join(ROOT, page.file), renderPage(page));
     console.log(`wrote ${page.file}  →  ${page.path}`);
   }
-  writeFileSync(join(ROOT, 'sitemap.xml'), renderSitemap(new Date().toISOString().slice(0, 10)));
-  console.log('wrote sitemap.xml');
+  execFileSync(process.execPath, [join(ROOT, 'scripts', 'build-sitemap.mjs')], { stdio: 'inherit' });
 }
